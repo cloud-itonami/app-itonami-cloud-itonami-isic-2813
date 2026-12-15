@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2813
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pressureequipmentmanufacture.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2813")
+  (:iri-base "https://itonami.cloud/ns/pressure-equipment-manufacture#")
+
+  (class :pressure-equipment-manufacture/UnitIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/unitSerialNumber :pressure-equipment-manufacture/productCategory :pressure-equipment-manufacture/designPressureBar :pressure-equipment-manufacture/intakeTimestamp :pressure-equipment-manufacture/isConformityVerified])
+    (:invariant "Every unit must pass conformity verification before pressure-test screening is permitted; no certificate may be issued without a completed r")
+    (:meaning "governor"))
+
+  (class :pressure-equipment-manufacture/ConformityVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/jurisdictionCode :pressure-equipment-manufacture/verificationStandard :pressure-equipment-manufacture/verificationTimestamp :pressure-equipment-manufacture/isPassed :pressure-equipment-manufacture/nonConformityCount])
+    (:invariant "Advisory recommendations must reference only verified design parameters and must never override governor decisions on test acceptance criter")
+    (:meaning "advisor"))
+
+  (class :pressure-equipment-manufacture/PressureTestScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/testMethod :pressure-equipment-manufacture/testPressureBar :pressure-equipment-manufacture/holdDurationSeconds :pressure-equipment-manufacture/screeningTimestamp :pressure-equipment-manufacture/isLeakFree])
+    (:invariant "Design-rules verification must use the exact jurisdiction code and standard version specified at unit intake; retroactive standard substitut")
+    (:meaning "policy"))
+
+  (class :pressure-equipment-manufacture/RobotDispatchOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/robotStationId :pressure-equipment-manufacture/dispatchTimestamp :pressure-equipment-manufacture/destinationZone :pressure-equipment-manufacture/isCompleted :pressure-equipment-manufacture/cycleTimeSeconds])
+    (:invariant "Hydrostatic test pressure must be at least 1.5x design pressure; pneumatic test pressure must be at least 1.1x design pressure per ASME BPVC")
+    (:meaning "protocol"))
+
+  (class :pressure-equipment-manufacture/PressureTestCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/certificateNumber :pressure-equipment-manufacture/issuanceTimestamp :pressure-equipment-manufacture/certifyingAuthority :pressure-equipment-manufacture/isRevoked :pressure-equipment-manufacture/validityExpiryDate])
+    (:invariant "Audit ledger entries are append-only and immutable; any modification attempt must be rejected and logged as a governance violation.")
+    (:meaning "invariant"))
+
+  (class :pressure-equipment-manufacture/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:pressure-equipment-manufacture/DomainGovernedArtifact])
+    (:primary-key :pressure-equipment-manufacture/entityId)
+    (:required [:pressure-equipment-manufacture/entityId :pressure-equipment-manufacture/eventCode :pressure-equipment-manufacture/actorId :pressure-equipment-manufacture/eventTimestamp :pressure-equipment-manufacture/isImmutable :pressure-equipment-manufacture/payloadHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit-ledger entry recording a governance event in the pressure-equipment manufacturing pipeline."))
+
+  (relation :pressure-equipment-manufacture/unitIntakeHasConformityVerification
+    (:from :pressure-equipment-manufacture/UnitIntakeRecord)
+    (:to :pressure-equipment-manufacture/ConformityVerification)
+    (:foreign-key :pressure-equipment-manufacture/entityId))
+
+  (relation :pressure-equipment-manufacture/conformityVerificationTriggersPressureTestScreen
+    (:from :pressure-equipment-manufacture/ConformityVerification)
+    (:to :pressure-equipment-manufacture/PressureTestScreening)
+    (:foreign-key :pressure-equipment-manufacture/entityId))
+
+  (relation :pressure-equipment-manufacture/pressureTestScreeningDispatchesRobotOrder
+    (:from :pressure-equipment-manufacture/PressureTestScreening)
+    (:to :pressure-equipment-manufacture/RobotDispatchOrder)
+    (:foreign-key :pressure-equipment-manufacture/entityId))
+
+  (relation :pressure-equipment-manufacture/robotDispatchOrderYieldsCertificate
+    (:from :pressure-equipment-manufacture/RobotDispatchOrder)
+    (:to :pressure-equipment-manufacture/PressureTestCertificate)
+    (:foreign-key :pressure-equipment-manufacture/entityId))
+
+  (relation :pressure-equipment-manufacture/unitIntakeRecordedInAuditLedger
+    (:from :pressure-equipment-manufacture/UnitIntakeRecord)
+    (:to :pressure-equipment-manufacture/AuditLedgerEntry)
+    (:foreign-key :pressure-equipment-manufacture/entityId))
+
+  (action :pressure-equipment-manufacture/register-unit-intake
+    (:target :pressure-equipment-manufacture/UnitIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a newly manufactured pump, compressor, tap or valve unit into the plant intake pipeline for downstream processing."))
+
+  (action :pressure-equipment-manufacture/execute-conformity-verification
+    (:target :pressure-equipment-manufacture/ConformityVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a per-jurisdiction design-rules and conformity assessment against ASME BPVC or PED requirements for a unit."))
+
+  (action :pressure-equipment-manufacture/conduct-pressure-test-screening
+    (:target :pressure-equipment-manufacture/PressureTestScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers and logs a hydrostatic or pneumatic pressure-test screening for a conformity-verified unit."))
+
+  (action :pressure-equipment-manufacture/dispatch-robot-unit
+    (:target :pressure-equipment-manufacture/RobotDispatchOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a robot unit-dispatch order to coordinate automated handling and transport of a screened unit within the plant."))
+
+  (action :pressure-equipment-manufacture/issue-pressure-test-certificate
+    (:target :pressure-equipment-manufacture/PressureTestCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues a pressure-test-certificate for a unit that has passed all manufacturing, conformity and testing stages."))
+
+  (action :pressure-equipment-manufacture/append-audit-ledger-entry
+    (:target :pressure-equipment-manufacture/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable governance event to the audit ledger for traceability across the manufacturing pipeline."))
+
+)
