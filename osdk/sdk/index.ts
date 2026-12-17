@@ -1,23 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  conductPressureTestScreening,
-  dispatchRobotUnit,
-  executeConformityVerification,
-  issuePressureTestCertificate,
-  registerUnitIntake,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ConformityVerification,
-  PressureTestCertificate,
-  PressureTestScreening,
-  RobotDispatchOrder,
-  UnitIntakeRecord,
+  RepositoryAnchor,
+  Isic2813ConceptNode,
+  Isic2813CrosswalkEdge,
+  Isic2813Receipt,
+  Isic2813SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
