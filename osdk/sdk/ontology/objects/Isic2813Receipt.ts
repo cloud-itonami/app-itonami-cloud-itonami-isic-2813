@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConformityVerification } from './ConformityVerification.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic2813SchemeEntry } from './Isic2813SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace UnitIntakeRecord {
+export namespace Isic2813Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designPressureBar'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'isConformityVerified'
-    | 'productCategory'
-    | 'unitSerialNumber'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly conformityVerifications: ConformityVerification.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2813SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace UnitIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DesignPressureBar'
-     */
-    readonly designPressureBar: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +70,39 @@ export namespace UnitIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsConformityVerified'
+     *   display name: 'ReceiptId'
      */
-    readonly isConformityVerified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProductCategory'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productCategory: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitSerialNumber'
+     *   display name: 'RootCid'
      */
-    readonly unitSerialNumber: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace UnitIntakeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<UnitIntakeRecord, UnitIntakeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2813Receipt, Isic2813Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof UnitIntakeRecord.Props = keyof UnitIntakeRecord.Props,
-  > = $Osdk.Instance<UnitIntakeRecord, OPTIONS, K>;
+    K extends keyof Isic2813Receipt.Props = keyof Isic2813Receipt.Props,
+  > = $Osdk.Instance<Isic2813Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof UnitIntakeRecord.Props = keyof UnitIntakeRecord.Props,
+    K extends keyof Isic2813Receipt.Props = keyof Isic2813Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface UnitIntakeRecord extends $ObjectTypeDefinition {
+export interface Isic2813Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'UnitIntakeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2813Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: UnitIntakeRecord.ObjectSet;
-    props: UnitIntakeRecord.Props;
-    linksType: UnitIntakeRecord.Links;
-    strictProps: UnitIntakeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'UnitIntakeRecord';
-    description: 'A manufactured pump, compressor, tap or valve unit received at the plant for downstream pressure-equipment processing.';
-    displayName: 'Unit Intake Record';
+    objectSet: Isic2813Receipt.ObjectSet;
+    props: Isic2813Receipt.Props;
+    linksType: Isic2813Receipt.Links;
+    strictProps: Isic2813Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2813Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2813.';
+    displayName: 'ISIC-2813 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface UnitIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      conformityVerifications: $ObjectMetadata.Link<ConformityVerification, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2813SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,21 +187,9 @@ export interface UnitIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignPressureBar'
-       */
-      designPressureBar: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +205,39 @@ export interface UnitIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsConformityVerified'
+       *   display name: 'ReceiptId'
        */
-      isConformityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductCategory'
+       *   display name: 'RepositoryAnchorId'
        */
-      productCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitSerialNumber'
+       *   display name: 'RootCid'
        */
-      unitSerialNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface UnitIntakeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.UnitIntakeRecord';
+    rid: 'ri.Isic2813Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const UnitIntakeRecord = {
+export const Isic2813Receipt = {
   type: 'object',
-  apiName: 'UnitIntakeRecord',
+  apiName: 'Isic2813Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.UnitIntakeRecord',
+    rid: 'ri.Isic2813Receipt',
   },
-} satisfies UnitIntakeRecord & { internalDoNotUseMetadata: { rid: string } } as UnitIntakeRecord;
+} satisfies Isic2813Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2813Receipt;

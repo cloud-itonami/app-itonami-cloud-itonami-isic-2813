@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConformityVerification } from './ConformityVerification.js';
-import type { RobotDispatchOrder } from './RobotDispatchOrder.js';
+import type { Isic2813ConceptNode } from './Isic2813ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PressureTestScreening {
+export namespace Isic2813CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'holdDurationSeconds'
-    | 'isLeakFree'
-    | 'screeningTimestamp'
-    | 'testMethod'
-    | 'testPressureBar'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly conformityVerification: $SingleLinkAccessor<ConformityVerification>;
-    readonly robotDispatchOrders: RobotDispatchOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2813ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace PressureTestScreening {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace PressureTestScreening {
     /**
      *   property status: active
      *
-     *   display name: 'HoldDurationSeconds'
+     *   display name: 'MappingRelation'
      */
-    readonly holdDurationSeconds: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLeakFree'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLeakFree: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestMethod'
+     *   display name: 'TargetConceptCode'
      */
-    readonly testMethod: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestPressureBar'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly testPressureBar: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PressureTestScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PressureTestScreening, PressureTestScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2813CrosswalkEdge, Isic2813CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressureTestScreening.Props = keyof PressureTestScreening.Props,
-  > = $Osdk.Instance<PressureTestScreening, OPTIONS, K>;
+    K extends keyof Isic2813CrosswalkEdge.Props = keyof Isic2813CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2813CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressureTestScreening.Props = keyof PressureTestScreening.Props,
+    K extends keyof Isic2813CrosswalkEdge.Props = keyof Isic2813CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PressureTestScreening extends $ObjectTypeDefinition {
+export interface Isic2813CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PressureTestScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2813CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PressureTestScreening.ObjectSet;
-    props: PressureTestScreening.Props;
-    linksType: PressureTestScreening.Links;
-    strictProps: PressureTestScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PressureTestScreening';
-    description: 'Hydrostatic or pneumatic pressure-test screening record for a manufactured unit prior to dispatch.';
-    displayName: 'Pressure Test Screening';
+    objectSet: Isic2813CrosswalkEdge.ObjectSet;
+    props: Isic2813CrosswalkEdge.Props;
+    linksType: Isic2813CrosswalkEdge.Links;
+    strictProps: Isic2813CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2813CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2813 concepts to external registries.';
+    displayName: 'ISIC-2813 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface PressureTestScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conformityVerification: $ObjectMetadata.Link<ConformityVerification, false>;
-      robotDispatchOrders: $ObjectMetadata.Link<RobotDispatchOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2813ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface PressureTestScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface PressureTestScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoldDurationSeconds'
+       *   display name: 'MappingRelation'
        */
-      holdDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLeakFree'
+       *   display name: 'OntologyVerificationState'
        */
-      isLeakFree: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestMethod'
+       *   display name: 'TargetConceptCode'
        */
-      testMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestPressureBar'
+       *   display name: 'TargetSchemeCode'
        */
-      testPressureBar: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PressureTestScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PressureTestScreening';
+    rid: 'ri.Isic2813CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PressureTestScreening = {
+export const Isic2813CrosswalkEdge = {
   type: 'object',
-  apiName: 'PressureTestScreening',
+  apiName: 'Isic2813CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PressureTestScreening',
+    rid: 'ri.Isic2813CrosswalkEdge',
   },
-} satisfies PressureTestScreening & { internalDoNotUseMetadata: { rid: string } } as PressureTestScreening;
+} satisfies Isic2813CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2813CrosswalkEdge;
